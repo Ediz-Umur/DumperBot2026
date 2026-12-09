@@ -134,7 +134,7 @@ public class RobotContainer {
 
             joystick.povDown().onTrue(new AlignDrivetrain("hub"));
 
-            joystick.povLeft().onTrue(new IntakeMove("open"));
+            joystick.povLeft().onTrue(new InstantCommand(() -> SmartDashboard.putNumber("Button Hood Angle", Constants.shooter.GetHoodAngle())));
         }
 
         drivetrain.registerTelemetry(logger::telemeterize);

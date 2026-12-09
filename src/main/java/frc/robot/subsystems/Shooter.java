@@ -153,7 +153,7 @@ public class Shooter extends SubsystemBase {
     //Making the hood motor move
     public void HoodMove(double Degrees){
         Degrees /= 360;
-        Degrees += Constants.sShooter.kHoodEncoderMagnetOffset;
+        Degrees += Constants.sShooter.kHoodEncoderMagnetOffset + 0.001;
 
         PositionDutyCycle m_HoodMotionMagic = new PositionDutyCycle(Degrees);
         SmartDashboard.putNumber("Hood Send Degree Value", Degrees);
@@ -169,7 +169,7 @@ public class Shooter extends SubsystemBase {
     } */
 
     public void FlywheelMove(double RPS){
-        VelocityTorqueCurrentFOC m_FlywheelMotionMagic = new VelocityTorqueCurrentFOC(RPS);
+        MotionMagicVelocityTorqueCurrentFOC m_FlywheelMotionMagic = new MotionMagicVelocityTorqueCurrentFOC(RPS);
         m_LeftShooterLeader.setControl(m_FlywheelMotionMagic);
         m_LeftFollowerShooter.setControl(new Follower(Constants.sShooter.dLeftShooterLeaderID, MotorAlignmentValue.Aligned));
         m_RightShooterLeader.setControl(m_FlywheelMotionMagic);

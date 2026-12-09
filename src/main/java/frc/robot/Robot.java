@@ -44,7 +44,7 @@ public class Robot extends TimedRobot {
     public void robotPeriodic() {
         if(intakeOpened && DriverStation.isEnabled()){
             intakeOpened = false;
-            CommandScheduler.getInstance().schedule(new IntakeMove("close"));
+            //CommandScheduler.getInstance().schedule(new IntakeMove("close"));
         }
 
         double TargetAngle = Shoot.getAngle(Shoot.getDistance());

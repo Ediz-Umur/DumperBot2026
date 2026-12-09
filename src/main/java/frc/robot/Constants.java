@@ -121,7 +121,7 @@ public class Constants {
         public static final Transform3d[] cRobotToCameraPositions = {
             new Transform3d(new Translation3d(0.026,-0.324,0.411), new Rotation3d(0, -Units.degreesToRadians(25), -Units.degreesToRadians(90))),
             new Transform3d(new Translation3d(0.026,0.324,0.411), new Rotation3d(0, -Units.degreesToRadians(25), Units.degreesToRadians(90))),
-            new Transform3d(new Translation3d(0.333, 0, 0.203), new Rotation3d(0, -Units.degreesToRadians(15), 0))
+            new Transform3d(new Translation3d(0.333, 0, 0.203), new Rotation3d(0, -Units.degreesToRadians(15), Units.degreesToRadians(3.5)))
         };
 
         //Pose Estimator
@@ -254,7 +254,7 @@ public class Constants {
         public static final int dRangeRight = 48;
 
         //CANCoder Configs
-        public static final double fMagnetOffset = -0.68017578125;
+        public static final double fMagnetOffset = -0.66748046875;
         public static final double fDiscontinuityPoint = 1;
         public static final SensorDirectionValue fSensorDirection = SensorDirectionValue.Clockwise_Positive;
 
@@ -266,9 +266,9 @@ public class Constants {
         public static final double cFlywheelS = 0.03;
         public static final double cFlywheelA = 0;
         public static final double cFlywheelV = 0;
-        public static final double cFlywheelP = 17.75;
-        public static final double cFlywheelI = 0;
-        public static final double cFlywheelD = 0.085;
+        public static final double cFlywheelP = 17;
+        public static final double cFlywheelI = 0.02;
+        public static final double cFlywheelD = 0.125;
 
         public static final double cKickerkS = 0.2; 
         public static final double cKickerkA = 0; 
@@ -286,8 +286,8 @@ public class Constants {
         public static final double cHoodD = 0;
 
         //MotionMagic Gains
-        public static final double mmFlywheelAcceleration = 100; //TODO
-        public static final double mmFlywheelJerk = 1000; //TODO
+        public static final double mmFlywheelAcceleration = 100;
+        public static final double mmFlywheelJerk = 1750;
 
         public static final double mmKickerAcceleration = 100; //TODO 
         public static final double mmKickerJerk = 1000; //TODO
@@ -335,7 +335,7 @@ public class Constants {
 
         public static final double kApexHeight = 1.6; //Meters | How talles the apex height is then the hub height of the ball 
 
-        public static final double kFlywheelMult = 1.25; //The multiplier on the distance calculation
+        public static final double kFlywheelMult = 1.15; //The multiplier on the distance calculation
 
         public static final double kTeleopMaxShootTime = 5; //Seconds | The maximum amount of time the shooter waits for balls to come in before ending the command in teleop
         public static final double kAutoMaxShootTime = 2; //Seconds | The maximum amount of time the shooter waits for balls to come in before ending the command in autonomous
@@ -344,6 +344,6 @@ public class Constants {
         public static final double kWarmupMaxDistance = 2; //Meters | The maximum distance the warup command will activate in
         public static final double kWarmupScale = 0.2; //Percentage (1 is 100%) How many percent the flywheel will warmup in, with respect to the calculated speed in the Shoot command
         
-        public static final double kHoodEncoderMagnetOffset = 0.104736; //The offset used by the CANcoder
+        public static final double kHoodEncoderMagnetOffset = 0.000244; //The offset used by the CANcoder
     }
 }

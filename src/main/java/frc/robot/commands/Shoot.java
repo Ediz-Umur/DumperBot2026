@@ -51,7 +51,7 @@ public class Shoot extends Command{
         double t = (vy + Math.sqrt(2 * g * Constants.sShooter.kApexHeight)) / g;
         double vx = d / t;
 
-        return ((90 - Units.radiansToDegrees(Math.atan2(vy, vx))) - Constants.sShooter.kHoodMinAngle) * 0.9;
+        return ((90 - Units.radiansToDegrees(Math.atan2(vy, vx))) - Constants.sShooter.kHoodMinAngle);
     }
 
     public static double getDistance(){
