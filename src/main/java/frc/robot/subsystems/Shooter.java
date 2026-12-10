@@ -127,6 +127,7 @@ public class Shooter extends SubsystemBase {
         m_RightFlywheelConfiguration.Slot0 = m_LeftFlywheelConfiguration.Slot0;
         m_RightFlywheelConfiguration.CurrentLimits = m_LeftFlywheelConfiguration.CurrentLimits;
         m_RightFlywheelConfiguration.Feedback = m_LeftFlywheelConfiguration.Feedback;
+        m_RightFlywheelConfiguration.MotionMagic = m_LeftFlywheelConfiguration.MotionMagic;
 
         m_RightFlywheelConfiguration.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 

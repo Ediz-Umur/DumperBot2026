@@ -81,8 +81,8 @@ public class Shoot extends Command{
         TargetRPS = getRPS(Distance);
 
         //Setting flywheel and hood to the desired values
-        shooter.FlywheelMove(TargetRPS);
         shooter.HoodMove(TargetAngle);
+        shooter.FlywheelMove(TargetRPS);
 
         //Putting angle and speed onto the dashboard (ONLY FOR DEBUGGING, REMOVE AFTER TESTS) //TODO
         SmartDashboard.putNumber("Calculated Distance", Distance);
