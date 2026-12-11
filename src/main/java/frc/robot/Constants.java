@@ -263,12 +263,12 @@ public class Constants {
         public static final double rMinSignalStrength = 4000; //The minimum strength allowed for CANRange value to be valid. Set this to the lowest value seen when a valid detection is up
 
         //PID Gains
-        public static final double cFlywheelS = 0.03;
+        public static final double cFlywheelS = 2.6;
         public static final double cFlywheelA = 0;
-        public static final double cFlywheelV = 0;
-        public static final double cFlywheelP = 17;
-        public static final double cFlywheelI = 0.02;
-        public static final double cFlywheelD = 0.125;
+        public static final double cFlywheelV = 0.023;
+        public static final double cFlywheelP = 5;
+        public static final double cFlywheelI = 0;
+        public static final double cFlywheelD = 0;
 
         public static final double cKickerkS = 0.2; 
         public static final double cKickerkA = 0; 
@@ -320,8 +320,8 @@ public class Constants {
         //Misc
         public static final double kKickerSpeed = 25; //RotationsPerSecond
 
-        public static final double kFlywheelMaxSpeed = 100; //RotationPerSecond
-        public static final double kFlywheelFeedSpeed = 70; //RotationsPerSecond | The speed of the flywheel while feeding
+        public static final double kFlywheelMaxSpeed = 66.6; //RotationPerSecond
+        public static final double kFlywheelFeedSpeed = 55; //RotationsPerSecond | The speed of the flywheel while feeding
         
         public static final double kHoodMinAngle = 10; //Degrees
         public static final double kHoodMaxAngle = 30; //Degrees
@@ -335,7 +335,7 @@ public class Constants {
 
         public static final double kApexHeight = 1.6; //Meters | How talles the apex height is then the hub height of the ball 
 
-        public static final double kFlywheelMult = 1.44; //The multiplier on the distance calculation
+        public static final double kFlywheelMult = 1.578; //The multiplier on the distance calculation
 
         public static final double kTeleopMaxShootTime = 5; //Seconds | The maximum amount of time the shooter waits for balls to come in before ending the command in teleop
         public static final double kAutoMaxShootTime = 2; //Seconds | The maximum amount of time the shooter waits for balls to come in before ending the command in autonomous
@@ -344,6 +344,7 @@ public class Constants {
         public static final double kWarmupMaxDistance = 2; //Meters | The maximum distance the warup command will activate in
         public static final double kWarmupScale = 0.2; //Percentage (1 is 100%) How many percent the flywheel will warmup in, with respect to the calculated speed in the Shoot command
         
-        public static final double kHoodEncoderMagnetOffset = 0.106201; //The offset used by the CANcoder
+        public static final double kHoodEncoderMagnetOffset = 0.000244; //The offset used by the CANcoder
+        //0.2475
     }
 }
