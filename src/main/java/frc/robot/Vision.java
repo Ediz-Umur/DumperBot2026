@@ -17,6 +17,7 @@ import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class Vision{
 
@@ -60,6 +61,9 @@ public class Vision{
             setVisionSTDDevs(visEst, result.getTargets(), poseEstimator);
             visEst.ifPresent(est -> {
             Constants.drivetrain.addVisionMeasurement(est.estimatedPose.toPose2d(), result.getTimestampSeconds(), getCurrentStdDevs());
+            SmartDashboard.putNumber(Constants.sVision.cCameraNames[cameraNum] + " Pose X:", est.estimatedPose.getX());
+            SmartDashboard.putNumber(Constants.sVision.cCameraNames[cameraNum] + " Pose Y:", est.estimatedPose.getY());
+            SmartDashboard.putNumberArray(Constants.sVision.cCameraNames[cameraNum] + " STD Devs: ", getCurrentStdDevs().getData());
         });
     }
 }
@@ -77,6 +81,7 @@ public class Vision{
             if(Math.abs(Units.radiansPerSecondToRotationsPerMinute(Constants.drivetrain.getState().Speeds.omegaRadiansPerSecond)) > Constants.sVision.rMaxTurnSpeed) deletePose = true;
 
             for (PhotonTrackedTarget trg : targets){
+                SmartDashboard.putNumber("Ambiguity: ", trg.poseAmbiguity);
                 if (trg.poseAmbiguity > Constants.sVision.pMaxAmbiguity) deletePose = true;
                 Optional<Pose3d> TagPose = poseEstimator.getFieldTags().getTagPose(trg.fiducialId);
                                 
@@ -90,7 +95,7 @@ public class Vision{
             } else {
                 avgDist /= targetNum;
                                 
-                if (targetNum > 1) CurrentSTDDevs = Constants.sVision.pMultitag;
+                if (targetNum > 1) CurrentSTDDevs = Constants.sVision.pMultitag.times(avgDist * Constants.sVision.pMultiTagDistancePenalty);
                 if (targetNum == 1 && avgDist > Constants.sVision.pAvgMaxDistance)
                     estStdDevs = VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE);
                 else estStdDevs = estStdDevs.times(1 + (avgDist * (avgDist / Constants.sVision.pStdPenalty)));

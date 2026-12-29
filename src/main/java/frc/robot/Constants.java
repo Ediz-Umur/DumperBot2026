@@ -130,6 +130,7 @@ public class Constants {
 
         public final static double pAvgMaxDistance = 4; //How far the avgDist has to be for a 1 tag pose before the pose is trashed
         public final static double pStdPenalty = 30; //How much the Std dev is increased for 1 tag poses (LOWER MEANS MORE PENALTY)
+        public final static double pMultiTagDistancePenalty = 0.75; //The percentage of average tag distance that gets multiplied to multi tag poses (LOWER IS MORE TRUST IN MEASUREMENT)
 
         public final static double pMaxAmbiguity = 0.2; //THe maximum ambiguity in a target before the pose estimate is trashed
 
@@ -302,11 +303,11 @@ public class Constants {
         public static final double cHoodGearRatioEtMc = 9.4;
         public static final double cKickerGearRatio = 1.5; 
 
-        public static final double cFlywheelCurrentLimit = 70;
+        public static final double cFlywheelCurrentLimit = 80;
         public static final double cHoodCurrentLimit = 50; //TODO
         public static final double cKickerCurrentLimit = 120; //TODO
         
-        public static final double cFlywheelSupplyCurrentLimit = 50;
+        public static final double cFlywheelSupplyCurrentLimit = 60;
         public static final double cKickerSupplyCurrentLimit = 50;
 
         public static final InvertedValue cLeftFlywheelModuleInverted = InvertedValue.Clockwise_Positive; //TODO
@@ -335,7 +336,7 @@ public class Constants {
 
         public static final double kApexHeight = 1.6; //Meters | How talles the apex height is then the hub height of the ball 
 
-        public static final double kFlywheelMult = 1.578; //The multiplier on the distance calculation
+        public static final double kFlywheelMult = 1.2559; //The multiplier on the distance calculation
 
         public static final double kTeleopMaxShootTime = 5; //Seconds | The maximum amount of time the shooter waits for balls to come in before ending the command in teleop
         public static final double kAutoMaxShootTime = 2; //Seconds | The maximum amount of time the shooter waits for balls to come in before ending the command in autonomous

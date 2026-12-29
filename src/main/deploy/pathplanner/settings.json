@@ -4,9 +4,12 @@
   "holonomicMode": true,
   "pathFolders": [
     "Depot Trench",
-    "HP Trench"
+    "HP Trench",
+    "Test Auto Paths"
   ],
-  "autoFolders": [],
+  "autoFolders": [
+    "OdometryTests"
+  ],
   "defaultMaxVel": 3.0,
   "defaultMaxAccel": 3.0,
   "defaultMaxAngVel": 540.0,
